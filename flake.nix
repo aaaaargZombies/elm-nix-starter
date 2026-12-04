@@ -63,22 +63,13 @@
                 ;
             in
             pkgs.mkShellNoCC {
-
               shellHook = shellHook + ''
                 export ELM_HOME="$PWD/.elm"
               '';
 
-              packages =
-                with pkgs;
-                [
-                  self.formatter.${system}
-                  pkgs.elmPackages.elm
-                  pkgs.elmPackages.elm-test-rs
-                  elm2nix.packages.${system}.default
-                  pkgs.nodejs_26
-                  perSystem.${system}.prepElmHome
-                ]
-                ++ enabledPackages;
+              inputsFrom = [ self.packages.${system}.default ];
+
+              packages = [ ] ++ enabledPackages;
             };
         }
       );
